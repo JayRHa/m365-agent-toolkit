@@ -100,11 +100,12 @@ class Clients(unittest.IsolatedAsyncioTestCase):
                     tools = (await client.list_tools()).tools
                     self.assertEqual({t.name for t in tools}, {x[0] for x in calls})
                     for tool in tools:
-                        self.assertTrue(tool.annotations.readOnlyHint)
+                        self.assertTrue(tool.annotations.read_only_hint)
                     for tool, args, expected in calls:
                         result = await client.call_tool(tool, args)
-                        self.assertFalse(result.isError, result)
+                        self.assertFalse(result.is_error, result)
                         self.assertIn(expected, result.content[0].text)
                     if name == "rollout":
                         error = await client.call_tool("check_pilot", {"total": 5, "passed": 7, "failed": 0})
-                        self.assertTrue(error.isError)
+                        self.assertTrue(error.is_error)
+                        self.assertIn("eligible cohort", error.content[0].text)

@@ -1,14 +1,15 @@
 """Run one local MCP server. Only standard input/output, no network listener."""
 import argparse
 from typing import Annotated
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 from worktools import SKILLS, lookup, gate, changes, variance, action_register
 
-READ = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
-work = FastMCP("Workday Tools")
-rollout = FastMCP("Rollout Tools")
+READ = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
+work = MCPServer("Workday Tools")
+rollout = MCPServer("Rollout Tools")
 
 
 @work.tool(annotations=READ)
@@ -21,7 +22,7 @@ def find_skill(query: Annotated[str, Field(description="A role, workload or task
 def sample_prompt(skill: Annotated[str, Field(description="Exact skill ID returned by find_skill", max_length=64)]) -> dict:
     """Get a fictional input and the expected outcome for a named skill."""
     if skill not in SKILLS:
-        raise ValueError("Unknown ID. Use find_skill first.")
+        raise ToolError("Unknown ID. Use find_skill first.")
     return {k: SKILLS[skill][k] for k in ("prompt", "expected")}
 
 
@@ -29,13 +30,19 @@ def sample_prompt(skill: Annotated[str, Field(description="Exact skill ID return
 def explain_variance(previous: Annotated[str, Field(description="Prior decimal amount as text")],
                      current: Annotated[str, Field(description="Current amount in the same unit")]) -> dict:
     """Calculate an exact decimal change. Omit a percentage for zero or negative baselines."""
-    return variance(previous, current)
+    try:
+        return variance(previous, current)
+    except ValueError:
+        raise ToolError("Use decimal amounts with a decimal point.") from None
 
 
 @work.tool(annotations=READ)
 def review_actions(lines: Annotated[list[str], Field(description="Rows of action, decision or question in type|summary|owner|date format", max_length=200)]) -> dict:
     """Count explicitly labeled decisions and flag incomplete tasks. Preserve source line numbers."""
-    return action_register(lines)
+    try:
+        return action_register(lines)
+    except ValueError:
+        raise ToolError("Use up to 200 rows of type|summary|owner|date.") from None
 
 
 @rollout.tool(annotations=READ)
@@ -44,14 +51,20 @@ def check_pilot(total: Annotated[int, Field(description="Entire eligible cohort"
                 failed: Annotated[int, Field(description="Confirmed failures", ge=0)],
                 threshold: Annotated[int, Field(description="Required success percentage", ge=1, le=100)] = 95) -> dict:
     """Check a numerical rollout criterion across all eligible devices, including unknown results."""
-    return gate(total, passed, failed, threshold)
+    try:
+        return gate(total, passed, failed, threshold)
+    except ValueError:
+        raise ToolError("Succeeded and failed counts must fit inside the eligible cohort.") from None
 
 
 @rollout.tool(annotations=READ)
 def compare_assignments(before: Annotated[list[str], Field(description="Earlier intent|target-id|filter-mode|filter-id rows. For example include|pilot|none|-")],
                         after: Annotated[list[str], Field(description="Proposed rows in the same format, using stable IDs")]) -> dict:
     """Compare direct include/exclude assignments with filters. Effective membership remains unknown."""
-    return changes(before, after)
+    try:
+        return changes(before, after)
+    except ValueError:
+        raise ToolError("Provide at most 2,000 intent|target-id|filter-mode|filter-id rows per snapshot.") from None
 
 
 if __name__ == "__main__":

@@ -12,14 +12,14 @@ click==8.5.1
 cryptography==51.0.1
 frozenlist==1.8.0
 h11==0.16.0
-httpcore==1.0.9
-httpx==0.29.0
-httpx-sse==0.4.3
+httpcore2==2.18.1
+httpx2==2.18.1
 idna==3.22
 isodate==0.7.2
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
-mcp==1.30.0
+mcp==2.3.0
+mcp-types==2.3.0
 microsoft-agents-activity==1.10.0
 microsoft-agents-hosting-aiohttp==1.10.0
 microsoft-agents-hosting-core==1.10.0
@@ -31,8 +31,7 @@ propcache==0.5.4
 pycparser==3.12
 pydantic==2.14.4
 pydantic-core==2.50.5
-pydantic-settings==2.16.4
-pyjwt==2.15.1
+pyjwt[crypto]==2.15.1
 python-dotenv==1.2.4
 python-multipart==0.0.34
 pyyaml==6.0.4
@@ -41,6 +40,7 @@ requests==2.34.2
 rpds-py==2026.9.1
 sse-starlette==3.8.0
 starlette==1.10.0
+truststore==0.10.5
 typing-extensions==4.16.0
 typing-inspection==0.4.5
 urllib3==2.8.0
