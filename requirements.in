@@ -1,0 +1,5 @@
+mcp>=1.26,<2
+microsoft-agents-hosting-core>=0.6,<2
+microsoft-agents-hosting-aiohttp>=0.6,<2
+jsonschema>=4.23,<5
+PyYAML>=6,<7

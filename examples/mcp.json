@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "jr-workday": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["${workspaceFolder}/servers.py", "workday"]
+    },
+    "jr-rollout": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["${workspaceFolder}/servers.py", "rollout"]
+    }
+  }
+}

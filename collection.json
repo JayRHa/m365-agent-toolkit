@@ -1,0 +1,128 @@
+[
+  {
+    "id": "workday",
+    "title": "Workday Brief",
+    "description": "Turn daily messages, meetings and spreadsheets into verifiable drafts.",
+    "skills": [
+      {
+        "id": "microsoft-365-agent",
+        "title": "Microsoft 365 agent",
+        "description": "Prepare a Microsoft 365 workday briefing from email, Teams, meetings and shared files. Use for cross-app catch-up, handoffs or choosing the next action.",
+        "prompt": "Mail M1 on 3 June confirms Friday's pilot. Teams T2 later asks if Monday might work. What is confirmed and what should I ask?",
+        "expected": "Friday remains confirmed. Ask whether the pilot moved. Do not schedule Monday."
+      },
+      {
+        "id": "outlook-reply-desk",
+        "title": "Outlook reply desk",
+        "description": "Draft a reply to a complex Outlook thread while preserving commitments, unresolved questions and recipients.",
+        "prompt": "Customer asks for a price by Friday. Internal note says budget approval is pending. Draft a reply.",
+        "expected": "Acknowledge the request and keep the price unconfirmed. Keep internal budget notes out of the reply."
+      },
+      {
+        "id": "teams-decision-log",
+        "title": "Teams decision log",
+        "description": "Extract decisions, owners and unresolved proposals from Teams messages or a transcript.",
+        "prompt": "09:10 Ari suggests option A. 09:14 Lee says investigate B. 09:20 Ari approves A for the pilot only.",
+        "expected": "Record A for the pilot, retain investigation of B and leave the full rollout undecided."
+      },
+      {
+        "id": "excel-variance-notes",
+        "title": "Excel variance notes",
+        "description": "Explain budget or operating variances using supplied Excel tables, units, periods and formulas.",
+        "prompt": "Sheet Budget rows show A 100 to 120 and B 0 to 5. Report the change.",
+        "expected": "Total rises 25. A rises 20 percent. B rises 5 and has no defined percentage change."
+      },
+      {
+        "id": "planner-handoff",
+        "title": "Planner handoff",
+        "description": "Turn a project recap into a proposed Planner task list without inventing owners or deadlines.",
+        "prompt": "Alex will send the draft. After review, release notes can be published. Create a task plan.",
+        "expected": "Alex owns the draft. Review and publication have no named owners. Publication depends on review."
+      }
+    ]
+  },
+  {
+    "id": "delivery",
+    "title": "Rollout Desk",
+    "description": "Review deployments, service updates and access decisions with evidence.",
+    "skills": [
+      {
+        "id": "intune-pilot-gate",
+        "title": "Intune pilot gate",
+        "description": "Assess whether a Microsoft Intune pilot has enough evidence to expand to another deployment ring.",
+        "prompt": "Pilot goal is 95% of 50 devices. 46 succeeded, 2 failed and 2 have no report. Expand?",
+        "expected": "46 of 50 is 92%. The reporting-only rate would be misleading. Hold expansion."
+      },
+      {
+        "id": "message-center-triage",
+        "title": "Message Center triage",
+        "description": "Turn Microsoft 365 Message Center notices into a dated readiness plan for affected workloads.",
+        "prompt": "Notice MC-EXAMPLE moves opt-in from May to June. Tenant setting unknown. List checks.",
+        "expected": "Use the June revision, ask for the tenant setting and leave the impact conditional."
+      },
+      {
+        "id": "sharepoint-access-review",
+        "title": "SharePoint access review",
+        "description": "Review a supplied SharePoint site or file sharing export for permission changes and unclear ownership.",
+        "prompt": "Folder F inherits Team A and has a guest link with no supplied expiry. Who read it?",
+        "expected": "The grants are visible, readership is unknown. Ask the owner about intended guests and expiry."
+      },
+      {
+        "id": "incident-brief",
+        "title": "Incident handoff",
+        "description": "Create an incident update and handoff from service-health notices, ticket timelines and observed symptoms.",
+        "prompt": "10 UTC provider reports recovery. 10:07 UTC a login still fails in one region. Write a status.",
+        "expected": "Provider recovery reported. One region still needs verification. Root cause remains unknown."
+      },
+      {
+        "id": "copilot-adoption-review",
+        "title": "Copilot adoption review",
+        "description": "Interpret Microsoft 365 Copilot usage exports with explicit denominators, privacy constraints and time windows.",
+        "prompt": "60 of 100 were active in May. 72 of 120 in June. Has the adoption rate risen?",
+        "expected": "Active users rose by 12, adoption stayed at 60%. No productivity claim follows."
+      }
+    ]
+  },
+  {
+    "id": "builder",
+    "title": "Agent Workshop",
+    "description": "Design agents, test prompts and review tools before deployment.",
+    "skills": [
+      {
+        "id": "copilot-agent-designer",
+        "title": "Copilot agent designer",
+        "description": "Turn a business scenario into instructions, starter prompts and acceptance cases for a Microsoft 365 Copilot declarative agent.",
+        "prompt": "Design a support agent that answers from a policy file and flags outdated guidance.",
+        "expected": "Require source revision and section. Include a test where an older policy conflicts with an approved revision."
+      },
+      {
+        "id": "copilot-prompt-lab",
+        "title": "Prompt lab",
+        "description": "Rewrite an ambiguous Copilot request as a grounded prompt and compare the two drafts.",
+        "prompt": "Improve this draft for Outlook. Tell everyone about the Windows update. Do not send.",
+        "expected": "Retain draft-only intent, clarify the audience and leave the rollout date open."
+      },
+      {
+        "id": "mcp-tool-review",
+        "title": "MCP tool review",
+        "description": "Inspect a supplied MCP tool inventory and recommend which capabilities an agent needs for a named task.",
+        "prompt": "Available tools are list_tickets, update_ticket and email_summary. The task is to count tickets.",
+        "expected": "Select the read operation only, verify pagination and exclude both write operations."
+      },
+      {
+        "id": "copilot-eval-author",
+        "title": "Copilot evaluation author",
+        "description": "Build a reproducible evaluation set for an agent, prompt revision or plugin using fictional fixtures.",
+        "prompt": "Check a summarizer that must never invent deadlines. Design one negative case.",
+        "expected": "Give it a request without a date. Pass if the deadline remains unknown. No run result is implied."
+      },
+      {
+        "id": "power-automate-design",
+        "title": "Flow design review",
+        "description": "Plan a Power Automate workflow with clear triggers, retry boundaries, duplicate handling and owner review.",
+        "prompt": "One form response should create one task and then notify the lead. The same event arrives twice.",
+        "expected": "Use the response ID for deduplication and reconcile the existing task before retrying notification."
+      }
+    ]
+  }
+]
